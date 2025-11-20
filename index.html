@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Simple Website</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      line-height: 1.5;
+      color: #222;
+      background-color: #f5f5f7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #ffffffcc;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e2e2e2;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.25rem;
+      width: 0;
+      height: 2px;
+      background: #2563eb;
+      transition: width 0.2s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 3rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.25rem, 3vw + 1.5rem, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero-text p {
+      font-size: 1.05rem;
+      color: #555;
+      margin-bottom: 1.5rem;
+      max-width: 32rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease,
+        background-color 0.1s ease, border-color 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+      box-shadow: 0 10px 18px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 24px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: #111827;
+      border-color: #d1d5db;
+    }
+
+    .btn-secondary:hover {
+      background: #f9fafb;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: #e0ecff;
+      color: #1d4ed8;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e5e7eb;
+    }
+
+    .hero-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-card p {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .metric-label {
+      color: #6b7280;
+      margin-bottom: 0.15rem;
+    }
+
+    .metric-value {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem 3rem;
+    }
+
+    section {
+      margin-top: 3rem;
+    }
+
+    section h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    section p.section-intro {
+      color: #555;
+      max-width: 40rem;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      border-radius: 1rem;
+      padding: 1.25rem 1.4rem;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+    }
+
+    .feature-title {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .feature-text {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .about-list {
+      list-style: none;
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+    .about-list li {
+      margin-bottom: 0.5rem;
+      padding-left: 1.1rem;
+      position: relative;
+    }
+
+    .about-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #2563eb;
+    }
+
+    .contact-card {
+      background: #ffffff;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+      max-width: 420px;
+    }
+
+    .contact-card form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .contact-card label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .contact-card input,
+    .contact-card textarea {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.6rem;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .contact-card textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .contact-card input:focus,
+    .contact-card textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px #2563eb33;
+    }
+
+    footer {
+      border-top: 1px solid #e5e7eb;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #6b7280;
+      background: #fafafa;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 3rem;
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .about {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      nav ul {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo">MySite</div>
+      <nav>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+<script type="text/javascript" src="https://experienceplayer.by.me/PlayerHelper/Player.min.js"></script><experience-3ds-player id="ExperiencePlayer" applicationId="10" distributionId="R1132100275649" model="https://3dmediamgt-728123475718-use.s3-us-west-1.amazonaws.com/3dmediamgt_YfSGAe5xQWGm6tcJvvXCgA/R1132100275649/8d0e808b-3064-4deb-8c7f-850e9b54d7ac.dsxm"></experience-3ds-player>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-badge">
+        ✨ New • Quick starter layout
+      </div>
+      <h1>Clean, simple website starter in one HTML file.</h1>
+      <p>
+        Replace this text with your own content and you’ve got a modern,
+        responsive landing page ready to go — no frameworks needed.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Get in touch</a>
+        <a href="#features" class="btn-secondary">View features</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h2>Project Snapshot</h2>
+      <p>
+        Use this area to highlight what you or your product does at a glance.
+      </p>
+      <div class="hero-metrics">
+        <div>
+          <div class="metric-label">Setup Time</div>
+          <div class="metric-value">&lt; 5 minutes</div>
+        </div>
+        <div>
+          <div class="metric-label">Tech Needed</div>
+          <div class="metric-value">Just HTML/CSS</div>
+        </div>
+        <div>
+          <div class="metric-label">Responsive</div>
+          <div class="metric-value">Yes</div>
+        </div>
+        <div>
+          <div class="metric-label">Customizable</div>
+          <div class="metric-value">Highly</div>
+        </div>
+      </div>
+    </div>
+  </section>
+<script type="text/javascript" src="https://experienceplayer.by.me/PlayerHelper/Player.min.js"></script><experience-3ds-player id="ExperiencePlayer" applicationId="10" distributionId="R1132100275649" model="https://3dmediamgt-728123475718-use.s3-us-west-1.amazonaws.com/3dmediamgt_YfSGAe5xQWGm6tcJvvXCgA/R1132100275649/7517ad97-44b2-4ccd-80b0-6d843d8e6dbb.dsxm"></experience-3ds-player>
+  <main>
+    <section id="features">
+      <h2>Features</h2>
+      <p class="section-intro">
+        Swap these cards with your own content to describe what your website,
+        product, or service offers.
+      </p>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <h3 class="feature-title">Responsive Layout</h3>
+          <p class="feature-text">
+            Works well on desktops, tablets, and phones using simple CSS grid
+            and flexbox.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <h3 class="feature-title">Single File Setup</h3>
+          <p class="feature-text">
+            All HTML and CSS are in one file so you can start quickly and deploy
+            easily.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <h3 class="feature-title">Easy to Customize</h3>
+          <p class="feature-text">
+            Change colors, text, and sections without digging through a complex
+            codebase.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <h3 class="feature-title">Modern Look</h3>
+          <p class="feature-text">
+            Soft shadows, rounded corners, and clean typography for a modern
+            feel.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <div class="about">
+        <div>
+          <p class="section-intro">
+            This is a generic “About” section. Replace it with information about
+            you, your business, or your project.
+          </p>
+          <ul class="about-list">
+            <li>Explain who you are or what your company does.</li>
+            <li>Highlight what makes you different or unique.</li>
+            <li>Share a short story or your mission.</li>
+          </ul>
+        </div>
+
+        <div class="contact-card">
+          <h3>Quick Facts</h3>
+          <ul class="about-list">
+            <li>Location: Anywhere on the web</li>
+            <li>Focus: Simplicity & clarity</li>
+            <li>Tech: HTML + CSS only</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="section-intro">
+        Want this layout customized for a specific idea? Use this example form
+        or hook it up to your own backend / form service.
+      </p>
+
+      <div class="contact-card">
+        <form>
+          <div>
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your name" />
+          </div>
+
+          <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" />
+          </div>
+
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Tell me a bit about your project"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> MySite. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
